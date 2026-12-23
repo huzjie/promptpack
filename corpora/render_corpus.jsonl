@@ -1,0 +1,10 @@
+{"id":"R01","template":"triage","values":{"ticket":"扣费"},"fmt":"text","must_contain":["# 任务","billing","扣费"],"note":"默认 queues 进文本"}
+{"id":"R02","template":"triage","values":{"ticket":"扣费"},"fmt":"chat","must_contain":["messages","# 任务"],"note":"chat 拆节"}
+{"id":"R03","template":"data-extract","values":{"text":"金额 1200"},"fmt":"json","must_contain":["\"template\"","\"sections\"","金额 1200"],"note":"json 形态"}
+{"id":"R04","template":"support-reply","values":{"customer_name":"张三","question":"多久到"},"fmt":"text","must_contain":["张三","多久到"],"note":"变量进正文"}
+{"id":"R05","template":"report-author","values":{"topic":"复盘","notes":"数据涨了"},"fmt":"text","must_contain":["写作规范","百分比统一保留 1 位小数","复盘"],"note":"include 展开"}
+{"id":"R06","template":"code-review","values":{"language":"python","diff":"+ x","checklist":["并发"]},"fmt":"text","must_contain":["并发"],"note":"for 循环渲染"}
+{"id":"R07","template":"translation","values":{"source":"hello","glossary":["token 令牌"]},"fmt":"text","must_contain":["token 令牌"],"note":"条件块 + 循环"}
+{"id":"R08","template":"code-review","values":{"language":"go","diff":"x","risk_level":"high"},"fmt":"text","must_contain":["HIGH"],"note":"过滤器 upper"}
+{"id":"R09","template":"summarize","values":{"title":"标题党","content":"正文"},"fmt":"text","must_contain":["标题党"],"note":"简单渲染"}
+{"id":"R10","template":"triage","values":{"ticket":"billing","queues":["billing"]},"fmt":"text","must_contain":["- billing"],"note":"数组覆盖"}

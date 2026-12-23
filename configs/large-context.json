@@ -1,0 +1,43 @@
+{
+  "name": "large-context",
+  "version": "1",
+  "description": "大上下文（128K+ 模型）：预算 32000，允许装更多事实条目",
+  "budget": {
+    "budget_tokens": 32000,
+    "reserve_tokens": 400,
+    "max_items_per_bucket": 16,
+    "allow_over_budget": true,
+    "buckets": {
+      "instructions": 0.35,
+      "facts": 0.35,
+      "tool_outputs": 0.2,
+      "recent_turns": 0.1
+    }
+  },
+  "store": {
+    "store_max_bytes": 8388608,
+    "slice_max_chars": 4000,
+    "slice_min_chars": 160
+  },
+  "guards": {
+    "guard_enabled": true,
+    "guard_deny_secrets": true,
+    "guard_deny_injection": true,
+    "guard_deny_pii": false,
+    "redact_secrets": true
+  },
+  "search": {
+    "search_limit": 16
+  },
+  "cache": {
+    "cache_enabled": true,
+    "cache_ttl": 1800,
+    "cache_max_bytes": 524288
+  },
+  "ledger_enabled": true,
+  "default_format": "text",
+  "tags": [
+    "large",
+    "budget"
+  ]
+}

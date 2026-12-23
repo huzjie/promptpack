@@ -1,0 +1,20 @@
+{"id":"V01","template":"code-review","values":{"language":"python","diff":"+ x=1"},"expect":"ok","note":"最小必填集合"}
+{"id":"V02","template":"code-review","values":{"language":"python"},"expect":"error","note":"缺 diff"}
+{"id":"V03","template":"code-review","values":{"language":"cpp","diff":"x"},"expect":"error","note":"枚举外"}
+{"id":"V04","template":"code-review","values":{"language":"python","diff":"x","risk_level":"high"},"expect":"ok","note":"可选变量 + 默认值"}
+{"id":"V05","template":"triage","values":{"ticket":"扣费异常"},"expect":"ok","note":"queues 走默认值"}
+{"id":"V06","template":"triage","values":{"ticket":"x","queues":["billing"]},"expect":"ok","note":"覆盖默认数组"}
+{"id":"V07","template":"summarize","values":{"title":"t","content":"c"},"expect":"ok","note":"默认 length/audience"}
+{"id":"V08","template":"summarize","values":{"title":"t"},"expect":"error","note":"缺 content"}
+{"id":"V09","template":"report-author","values":{"topic":"t","notes":"n"},"expect":"ok","note":"含 include"}
+{"id":"V10","template":"support-reply","values":{"customer_name":"王","question":"物流多久"},"expect":"ok","note":"chat 形态模板"}
+{"id":"V11","template":"translation","values":{"source":"hello"},"expect":"ok","note":"无 glossary"}
+{"id":"V12","template":"data-extract","values":{"text":"金额 1200"},"expect":"ok","note":"json 形态"}
+{"id":"V13","template":"code-review","values":{"language":"python","diff":"x","checklist":["并发","越界"]},"expect":"ok","note":"数组变量"}
+{"id":"V14","template":"code-review","values":{"language":"python","diff":"x","checklist":"不是数组"},"expect":"error","note":"类型不符"}
+{"id":"V15","template":"style-guide","values":{"audience":"产品"},"expect":"ok","note":"片段模板"}
+{"id":"V16","template":"code-review","values":{"language":"python","diff":"x","author_note":"补充"},"expect":"ok","note":"条件块为真"}
+{"id":"V17","template":"code-review","values":{"language":"python","diff":"x","checklist":[]},"expect":"ok","note":"空数组走 else 分支"}
+{"id":"V18","template":"code-review","values":{"language":"python","diff":"x","unknown_var":"z"},"expect":"ok","note":"多余输入被忽略（非 strict）"}
+{"id":"V19","template":"report-author","values":{"topic":"t","notes":"n","audience":"管理层"},"expect":"ok","note":"父模板 audience 传给 include"}
+{"id":"V20","template":"no-such-template","values":{},"expect":"error","note":"模板不存在"}

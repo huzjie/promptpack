@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 依赖检查（零第三方依赖）
+        run: python tools/check_deps.py
+      - name: 分层检查（10 层单向依赖）
+        run: python tools/check_layers.py
+      - name: 预设检查
+        run: python tools/check_presets.py
+      - name: schema 检查
+        run: python tools/check_schema.py
+      - name: 语料检查
+        run: python tools/check_corpus.py
+      - name: 口径检查
+        run: python tools/check_claims.py
+      - name: 单元测试
+        run: python -m unittest discover -s tests -q
+      - name: doctor 自检
+        run: python -m promptpack doctor --pack pack
+      - name: 示例
+        run: python tools/run_examples.py
+      - name: verify_all
+        run: python scripts/verify_all.py --fast

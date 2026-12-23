@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://promptpack.dev/schemas/ledger.schema.json",
+  "title": "promptpack ledger entry",
+  "type": "object",
+  "required": ["seq", "ts", "kind", "prev_hash", "entry_hash"],
+  "properties": {
+    "seq": {"type": "integer", "minimum": 0},
+    "ts": {"type": "string"},
+    "kind": {"type": "string", "enum": ["build", "render", "guard", "drift", "cache"]},
+    "name": {"type": "string"},
+    "digest": {"type": "string"},
+    "tokens": {"type": "integer"},
+    "verdict": {"type": "string"},
+    "prev_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "entry_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "extra": {"type": "object"}
+  }
+}

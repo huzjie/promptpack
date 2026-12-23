@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://promptpack.dev/schemas/preset.schema.json",
+  "title": "promptpack policy preset",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "version": {"type": "string"},
+    "description": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "default_format": {"type": "string", "enum": ["text", "chat", "json"]},
+    "ledger_enabled": {"type": "boolean"},
+    "budget": {
+      "type": "object",
+      "properties": {
+        "budget_tokens": {"type": "integer", "minimum": 1},
+        "reserve_tokens": {"type": "integer", "minimum": 0},
+        "max_items_per_bucket": {"type": "integer", "minimum": 1},
+        "allow_over_budget": {"type": "boolean"},
+        "buckets": {
+          "type": "object",
+          "properties": {
+            "instructions": {"type": "number", "minimum": 0, "maximum": 1},
+            "facts": {"type": "number", "minimum": 0, "maximum": 1},
+            "tool_outputs": {"type": "number", "minimum": 0, "maximum": 1},
+            "recent_turns": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        }
+      }
+    },
+    "store": {
+      "type": "object",
+      "properties": {
+        "store_max_bytes": {"type": "integer", "minimum": 1},
+        "slice_max_chars": {"type": "integer", "minimum": 1},
+        "slice_min_chars": {"type": "integer", "minimum": 1}
+      }
+    },
+    "guards": {
+      "type": "object",
+      "properties": {
+        "guard_enabled": {"type": "boolean"},
+        "guard_deny_secrets": {"type": "boolean"},
+        "guard_deny_injection": {"type": "boolean"},
+        "guard_deny_pii": {"type": "boolean"},
+        "redact_secrets": {"type": "boolean"}
+      }
+    },
+    "search": {"type": "object", "properties": {"search_limit": {"type": "integer"}}},
+    "cache": {
+      "type": "object",
+      "properties": {
+        "cache_enabled": {"type": "boolean"},
+        "cache_ttl": {"type": "integer"},
+        "cache_max_bytes": {"type": "integer"}
+      }
+    }
+  }
+}

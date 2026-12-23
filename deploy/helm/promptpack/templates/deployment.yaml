@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: promptpack
+  labels:
+    app: promptpack
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: promptpack
+  template:
+    metadata:
+      labels:
+        app: promptpack
+    spec:
+      containers:
+        - name: promptpack
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["serve", "--pack", "{{ .Values.config.pack }}", "--host", "0.0.0.0", "--port", "{{ .Values.service.port }}"]
+          env:
+            - name: PROMPTPACK_PACK
+              value: "{{ .Values.config.pack }}"
+            - name: PROMPTPACK_PRESET
+              value: "{{ .Values.config.preset }}"
+          ports:
+            - name: http
+              containerPort: {{ .Values.service.port }}
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: {{ .Values.resources.requests.cpu }}
+              memory: {{ .Values.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.resources.limits.cpu }}
+              memory: {{ .Values.resources.limits.memory }}

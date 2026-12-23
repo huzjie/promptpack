@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: promptpack
+  labels:
+    app: promptpack
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: promptpack
+  template:
+    metadata:
+      labels:
+        app: promptpack
+    spec:
+      containers:
+        - name: promptpack
+          image: promptpack:1.0.0
+          imagePullPolicy: IfNotPresent
+          args: ["serve", "--pack", "/opt/promptpack/pack", "--host", "0.0.0.0", "--port", "8765"]
+          envFrom:
+            - configMapRef:
+                name: promptpack-config
+          ports:
+            - name: http
+              containerPort: 8765
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/promptpack
+      volumes:
+        - name: data
+          emptyDir: {}

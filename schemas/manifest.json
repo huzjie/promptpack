@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://promptpack.dev/schemas/manifest.schema.json",
+  "title": "promptpack build manifest",
+  "type": "object",
+  "required": ["schema", "build_id", "count", "entries"],
+  "properties": {
+    "schema": {"type": "string", "const": "promptpack/manifest/v1"},
+    "build_id": {"type": "string", "minLength": 8},
+    "created": {"type": "string"},
+    "count": {"type": "integer", "minimum": 0},
+    "prev_build_id": {"type": "string"},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "version", "digest", "tokens"],
+        "properties": {
+          "name": {"type": "string"},
+          "version": {"type": "string"},
+          "digest": {"type": "string"},
+          "tokens": {"type": "integer"},
+          "chars": {"type": "integer"},
+          "vars": {"type": "array", "items": {"type": "string"}},
+          "refs": {"type": "array", "items": {"type": "string"}},
+          "format": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

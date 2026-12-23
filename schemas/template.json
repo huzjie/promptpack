@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://promptpack.dev/schemas/template.schema.json",
+  "title": "promptpack template frontmatter",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "title": {"type": "string"},
+    "description": {"type": "string"},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "format": {"type": "string", "enum": ["text", "chat", "json"]},
+    "system": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "model_min": {"type": "string"},
+    "requires": {"type": "array", "items": {"type": "string"}},
+    "owners": {"type": "array", "items": {"type": "string"}},
+    "vars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+          "type": {"type": "string",
+                   "enum": ["string", "text", "number", "boolean", "array", "object"]},
+          "required": {"type": "boolean"},
+          "default": {},
+          "description": {"type": "string"},
+          "enum": {"type": "array"},
+          "max_chars": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  }
+}

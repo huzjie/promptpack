@@ -1,0 +1,27 @@
+name: nightly
+
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 构建模板包
+        run: python -m promptpack build --pack pack
+      - name: 模板 lint（严格）
+        run: python -m promptpack lint --pack pack --strict
+      - name: 漂移报告
+        run: python -m promptpack drift --pack pack
+      - name: 引用图
+        run: python -m promptpack graph --pack pack
+      - name: 账本校验
+        run: python -m promptpack ledger --pack pack --verify
+      - name: 自检套件
+        run: python -m promptpack doctor --pack pack

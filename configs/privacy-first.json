@@ -1,0 +1,43 @@
+{
+  "name": "privacy-first",
+  "version": "1",
+  "description": "隐私优先：PII 一律阻断，凭据/注入全阻断，渲染前脱敏，预算 2500",
+  "budget": {
+    "budget_tokens": 2500,
+    "reserve_tokens": 100,
+    "max_items_per_bucket": 4,
+    "allow_over_budget": false,
+    "buckets": {
+      "instructions": 0.45,
+      "facts": 0.25,
+      "tool_outputs": 0.2,
+      "recent_turns": 0.1
+    }
+  },
+  "store": {
+    "store_max_bytes": 8388608,
+    "slice_max_chars": 1600,
+    "slice_min_chars": 90
+  },
+  "guards": {
+    "guard_enabled": true,
+    "guard_deny_secrets": true,
+    "guard_deny_injection": true,
+    "guard_deny_pii": true,
+    "redact_secrets": true
+  },
+  "search": {
+    "search_limit": 4
+  },
+  "cache": {
+    "cache_enabled": false,
+    "cache_ttl": 1800,
+    "cache_max_bytes": 524288
+  },
+  "ledger_enabled": true,
+  "default_format": "text",
+  "tags": [
+    "privacy",
+    "strict"
+  ]
+}

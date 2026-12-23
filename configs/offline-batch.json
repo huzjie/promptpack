@@ -1,0 +1,43 @@
+{
+  "name": "offline-batch",
+  "version": "1",
+  "description": "离线批处理：不联网、批量渲染，预算 8000，缓存落盘，账本全开",
+  "budget": {
+    "budget_tokens": 8000,
+    "reserve_tokens": 240,
+    "max_items_per_bucket": 12,
+    "allow_over_budget": false,
+    "buckets": {
+      "instructions": 0.4,
+      "facts": 0.3,
+      "tool_outputs": 0.2,
+      "recent_turns": 0.1
+    }
+  },
+  "store": {
+    "store_max_bytes": 8388608,
+    "slice_max_chars": 3000,
+    "slice_min_chars": 140
+  },
+  "guards": {
+    "guard_enabled": true,
+    "guard_deny_secrets": true,
+    "guard_deny_injection": true,
+    "guard_deny_pii": false,
+    "redact_secrets": true
+  },
+  "search": {
+    "search_limit": 12
+  },
+  "cache": {
+    "cache_enabled": true,
+    "cache_ttl": 1800,
+    "cache_max_bytes": 524288
+  },
+  "ledger_enabled": true,
+  "default_format": "text",
+  "tags": [
+    "batch",
+    "offline"
+  ]
+}

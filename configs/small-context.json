@@ -1,0 +1,43 @@
+{
+  "name": "small-context",
+  "version": "1",
+  "description": "小上下文（8K/16K 模型）：预算 1200，四桶偏指令，切片阈值收窄",
+  "budget": {
+    "budget_tokens": 1200,
+    "reserve_tokens": 80,
+    "max_items_per_bucket": 3,
+    "allow_over_budget": false,
+    "buckets": {
+      "instructions": 0.45,
+      "facts": 0.25,
+      "tool_outputs": 0.2,
+      "recent_turns": 0.1
+    }
+  },
+  "store": {
+    "store_max_bytes": 8388608,
+    "slice_max_chars": 1800,
+    "slice_min_chars": 80
+  },
+  "guards": {
+    "guard_enabled": true,
+    "guard_deny_secrets": true,
+    "guard_deny_injection": true,
+    "guard_deny_pii": true,
+    "redact_secrets": true
+  },
+  "search": {
+    "search_limit": 3
+  },
+  "cache": {
+    "cache_enabled": true,
+    "cache_ttl": 1800,
+    "cache_max_bytes": 524288
+  },
+  "ledger_enabled": true,
+  "default_format": "text",
+  "tags": [
+    "small",
+    "budget"
+  ]
+}

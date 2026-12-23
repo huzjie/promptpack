@@ -1,0 +1,43 @@
+{
+  "name": "ci-pipeline",
+  "version": "1",
+  "description": "CI 流水线：关缓存（每次跑最新模板），严格守卫，短 TTL，预算适中",
+  "budget": {
+    "budget_tokens": 4000,
+    "reserve_tokens": 200,
+    "max_items_per_bucket": 5,
+    "allow_over_budget": false,
+    "buckets": {
+      "instructions": 0.5,
+      "facts": 0.2,
+      "tool_outputs": 0.2,
+      "recent_turns": 0.1
+    }
+  },
+  "store": {
+    "store_max_bytes": 8388608,
+    "slice_max_chars": 2500,
+    "slice_min_chars": 120
+  },
+  "guards": {
+    "guard_enabled": true,
+    "guard_deny_secrets": true,
+    "guard_deny_injection": true,
+    "guard_deny_pii": true,
+    "redact_secrets": true
+  },
+  "search": {
+    "search_limit": 5
+  },
+  "cache": {
+    "cache_enabled": false,
+    "cache_ttl": 1800,
+    "cache_max_bytes": 524288
+  },
+  "ledger_enabled": true,
+  "default_format": "text",
+  "tags": [
+    "ci",
+    "no-cache"
+  ]
+}
